@@ -11,8 +11,17 @@ use Illuminate\Support\Facades\Storage;
 class Product extends Model
 {
     use HasFactory;
-    // ijin kan semua kolom di isi secara massal
-    protected $guarded = [];
+
+    // ijinkan mass assignment untuk kolom2 ini
+    protected $fillable = [
+        'user_id',
+        'name',
+        'price',
+        'stock',
+        'description',
+        'is_available',
+        'image_path'
+    ];
 
     // format data saat di panggil
     protected $casts = [
@@ -24,6 +33,7 @@ class Product extends Model
 
     // sisipkan data baru pada objek produk
     protected $appends = ['image_url'];
+
 
     // format alamat gambar menjadi url
     public function ImageUrl(): Attribute{

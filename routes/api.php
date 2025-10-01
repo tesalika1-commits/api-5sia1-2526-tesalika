@@ -13,14 +13,36 @@ use Illuminate\Validation\ValidationException;
 //dari endpoint url disini (api.php)
 use App\Http\Controllers\ProductController;
 
-/**
+/** 
  * Api Resource untuk model Product
+*/
+
+/**
+ * -------------------------
+ *   CRUD PRODUCT 
+ * -------------------------
  */
-// 1. ambil semua data Produk beserta pemiliknya (user)
-// action url = [NamaControler::class, 'method']
-Route::get('/products/semuanya', [ProductController::class, 'index']);
-//2. cari prodduk tersedia berdasarkan nama
+
+// 1. ambil semua data Produk beserta pemiliknya (user) 
+// action url = [NamaControler::class, 'method'] 
+Route::get('/products/semuanya', [ProductController::class, 'index']); 
+
+//2. cari prodduk tersedia berdasarkan nama 
 Route::get('/products/cari', [ProductController::class, 'search']);
+
+// tambah produk baru
+Route::post('/products/tambah', [ProductController::class, 'store']);
+
+// read detail produk berdasarkan id
+Route::get('/products/{id}', [ProductController::class, 'show']);
+
+// update produk berdasarkan id
+Route::put('/products/update/{id}', [ProductController::class, 'update']);
+
+// hapus produk berdasarkan id
+Route::delete('/products/delete/{id}', [ProductController::class, 'destroy']);
+
+
 
 // route ambil semua data user
 // Method Get
